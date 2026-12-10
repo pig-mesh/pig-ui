@@ -1,5 +1,19 @@
 <template>
   <el-drawer v-model="visible" size="40%">
+    <el-form :inline="true" @submit.prevent="getDataList()">
+      <el-form-item :label="t('home.newsTitle')">
+        <el-input v-model="state.queryForm.title" clearable />
+      </el-form-item>
+      <el-form-item :label="t('home.newsStatus')">
+        <el-select v-model="state.queryForm.readFlag" clearable style="width: 120px">
+          <el-option :label="t('msg.readed')" value="1" />
+          <el-option :label="t('msg.unread')" value="0" />
+        </el-select>
+      </el-form-item>
+      <el-form-item>
+        <el-button native-type="submit" icon="Search">{{ t('common.queryBtn') }}</el-button>
+      </el-form-item>
+    </el-form>
     <el-table :data="state.dataList" v-loading="state.loading" style="width: 100%" @sort-change="sortChangeHandle"
               @cell-click="cellClick">
       <el-table-column type="index" :label="t('home.index')" width="60"/>
@@ -67,7 +81,7 @@ const removeMessage = async (id: string | number) => {
 };
 
 const openDialog = (type: string): void => {
-	state.queryForm.category = type;
+	state.queryForm = { category: type, title: '', readFlag: '' };
 	getDataList();
 	visible.value = true;
 };

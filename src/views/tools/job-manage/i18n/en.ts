@@ -1,6 +1,7 @@
 export default {
 	job: {
 		index: '#',
+		executionHistory: 'Execution history',
 		jobLogBtn: 'log',
 		jobStartBtn: 'start',
 		jobRunBtn: 'execute',

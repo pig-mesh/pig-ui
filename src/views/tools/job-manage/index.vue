@@ -36,6 +36,7 @@
                      icon="Delete" type="primary">
             {{ $t('common.delBtn') }}
           </el-button>
+          <el-button plain icon="Clock" @click="jobLogRef.openDialog()">{{ t('job.executionHistory') }}</el-button>
           <right-toolbar
               :export="'job_sys_job_add'"
               @exportExcel="exportExcel"

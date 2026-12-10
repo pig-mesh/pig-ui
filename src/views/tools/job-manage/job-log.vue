@@ -1,5 +1,5 @@
 <template>
-	<el-dialog v-model="visible" :close-on-click-modal="false" fullscreen title="运行日志" draggable>
+	<el-dialog v-model="visible" :close-on-click-modal="false" fullscreen :title="t('job.executionHistory')" draggable>
 		<div class="layout-padding-auto layout-padding-view">
 			<el-row>
 				<div class="mb8" style="width: 100%">
@@ -79,7 +79,7 @@ const state: BasicTableProps = reactive<BasicTableProps>({
 
 const { getDataList, currentChangeHandle, sizeChangeHandle, tableStyle } = useTable(state);
 
-const openDialog = async (id: string) => {
+const openDialog = async (id?: string) => {
 	visible.value = true;
 	state.queryForm.jobId = id;
 	await getDataList();

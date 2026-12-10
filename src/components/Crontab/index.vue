@@ -10,20 +10,20 @@
 <template>
 	<el-input v-model="defaultValue" v-bind="$attrs">
 		<template #append>
-			<el-dropdown size="medium" @command="handleShortcuts">
+			<el-dropdown @command="handleShortcuts">
 				<el-button icon="arrow-down"></el-button>
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item command="0 * * * * ?">每分钟</el-dropdown-item>
-						<el-dropdown-item command="0 0 * * * ?">每小时</el-dropdown-item>
-						<el-dropdown-item command="0 0 0 * * ?">每天零点</el-dropdown-item>
-						<el-dropdown-item command="0 0 0 1 * ?">每月一号零点</el-dropdown-item>
-						<el-dropdown-item command="0 0 0 L * ?">每月最后一天零点</el-dropdown-item>
-						<el-dropdown-item command="0 0 0 ? * 1">每周星期日零点</el-dropdown-item>
+						<el-dropdown-item command="0 * * * * ?">{{ $t('cronPresets.everyMinute') }}</el-dropdown-item>
+						<el-dropdown-item command="0 0 * * * ?">{{ $t('cronPresets.everyHour') }}</el-dropdown-item>
+						<el-dropdown-item command="0 0 0 * * ?">{{ $t('cronPresets.midnight') }}</el-dropdown-item>
+						<el-dropdown-item command="0 0 0 1 * ?">{{ $t('cronPresets.firstDay') }}</el-dropdown-item>
+						<el-dropdown-item command="0 0 0 L * ?">{{ $t('cronPresets.lastDay') }}</el-dropdown-item>
+						<el-dropdown-item command="0 0 0 ? * 1">{{ $t('cronPresets.sunday') }}</el-dropdown-item>
 						<el-dropdown-item v-for="(item, index) in shortcuts" :key="item.value" :divided="index == 0" :command="item.value">{{
 							item.text
 						}}</el-dropdown-item>
-						<el-dropdown-item icon="el-icon-plus" divided command="custom">自定义</el-dropdown-item>
+						<el-dropdown-item icon="Plus" divided command="custom">{{ $t('cronPresets.custom') }}</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>

@@ -1,5 +1,14 @@
 // 定义内容
 export default {
+	cronPresets: {
+		everyMinute: '每分钟',
+		everyHour: '每小时',
+		midnight: '每天零点',
+		firstDay: '每月一号零点',
+		lastDay: '每月最后一天零点',
+		sunday: '每周星期日零点',
+		custom: '自定义',
+	},
 	timeGreeting: {
 		dawn: '凌晨好',
 		morning: '早上好',
