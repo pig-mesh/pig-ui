@@ -1,4 +1,13 @@
 export default {
+	cronPresets: {
+		everyMinute: 'Every minute',
+		everyHour: 'Every hour',
+		midnight: 'Every day at midnight',
+		firstDay: 'First day of each month at midnight',
+		lastDay: 'Last day of each month at midnight',
+		sunday: 'Every Sunday at midnight',
+		custom: 'Custom',
+	},
 	timeGreeting: {
 		dawn: 'Good early morning',
 		morning: 'Good morning',

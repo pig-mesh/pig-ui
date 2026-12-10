@@ -1,6 +1,7 @@
 export default {
 	job: {
 		index: '#',
+		executionHistory: '执行记录',
 		jobLogBtn: '日志',
 		jobStartBtn: '启动',
 		jobRunBtn: '执行',

@@ -28,6 +28,14 @@
 - **Node.js**: 版本 22.12.0 或更高。
 - **npm**: 版本 7.0.0 或更高。
 
+### 后端部署模式
+
+默认连接单体 `pig-boot`，业务请求使用 `/api/admin/` 前缀。连接微服务网关时，在构建前设置 `VITE_IS_MICRO=true`，例如运行 `VITE_IS_MICRO=true pnpm build:docker`。
+
+### WAF 部署
+
+使用 ModSecurity 与 OWASP CRS 4 的站点，可把 [业务接口方法规则](docker/waf/pig-rest-methods.conf) 加载到该站点的 CRS 初始化规则之后、911 方法检查之前。规则按业务路径允许原生 PUT 或 DELETE。WAF 继续检查请求体，后端继续校验登录状态和操作权限。若修改了 `/api` 部署前缀，请同步调整规则中的路径。
+
 ### 使用文档
 
 PIG 提供了详尽的部署文档 👉 [docs.pig4cloud.com/open](https://docs.pig4cloud.com/open)，涵盖开发环境配置、服务端启动、前端运行等关键步骤。
