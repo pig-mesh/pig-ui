@@ -62,11 +62,12 @@ const { t } = useI18n();
 const message = useMessage();
 
 const route = useRoute();
-const tableName = computed(() => String(route.query.tableName ?? ''));
-const dsName = computed(() => String(route.query.dsName ?? ''));
+// 每个完整地址对应一个编辑页，切换页签时不跟随当前路由修改后台表单。
+const tableName = String(route.query.tableName ?? '');
+const dsName = String(route.query.dsName ?? '');
 
 const collapsed = ref(false);
-const tableNameStr = computed(() => tableName.value || dsName.value);
+const tableNameStr = tableName || dsName;
 const previewDialogRef = ref();
 const generatorRef = ref();
 const editTableRef = ref();
@@ -104,7 +105,7 @@ const handlePreview = () => executeWithSubmit(() => {
 
 const handleGenerate = () => executeWithSubmit(() => {
 	if (generatorType.value === '0') {
-		downBlobFile(`/gen/generator/download?tableIds=${tableId.value}`, {}, `${tableName.value}.zip`).catch((msg) => {
+		downBlobFile(`/gen/generator/download?tableIds=${tableId.value}`, {}, `${tableName}.zip`).catch((msg) => {
 			message.error(msg);
 		});
 	}
