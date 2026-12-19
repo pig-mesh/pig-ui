@@ -160,6 +160,7 @@
 import { useTableFieldSubmitApi, useTableApi, fetchDictList } from '/@/api/gen/table';
 import { list } from '/@/api/gen/fieldtype';
 import Sortable from 'sortablejs';
+import { useTabDraft } from '/@/stores/keepAliveNames';
 
 const scFormTable = defineAsyncComponent(() => import('/@/components/FormTable/index.vue'));
 const FormDialog = defineAsyncComponent(() => import('./add-dict.vue'));
@@ -189,6 +190,9 @@ const dsName = ref();
 const tableName = ref();
 
 const fieldList = ref([]);
+const savedFields = ref('[]');
+useTabDraft(() => JSON.stringify(fieldList.value) !== savedFields.value);
+
 const fillList = reactive([
 	{ label: 'DEFAULT', value: 'DEFAULT' },
 	{ label: 'INSERT', value: 'INSERT' },
@@ -333,6 +337,7 @@ const getTable = (dsName: string, tableName: string) => {
 		.then((res) => {
 			tableId.value = res.data.id;
 			fieldList.value = res.data.fieldList;
+			savedFields.value = JSON.stringify(fieldList.value);
 		})
 		.finally(() => {
 			loading.value = false;
@@ -368,12 +373,11 @@ const getDictList = () => {
 };
 
 // 表单提交
-const submitHandle = () => {
-	return new Promise((resolve, reject) => {
-		useTableFieldSubmitApi(dsName.value, tableName.value, fieldList.value)
-			.then(() => resolve(tableId.value))
-			.catch(reject);
-	});
+const submitHandle = async () => {
+	const submitted = JSON.stringify(fieldList.value);
+	await useTableFieldSubmitApi(dsName.value, tableName.value, fieldList.value);
+	savedFields.value = submitted;
+	return tableId.value;
 };
 
 defineExpose({

@@ -324,14 +324,19 @@
 							v-model="getThemeConfig.isSortableTagsView"
 							:disabled="isMobile"
 							size="small"
-							@change="onSortableTagsViewChange"
+							@change="setLocalThemeConfig"
 						></el-switch>
 					</div>
 				</div>
 				<div class="layout-breadcrumb-seting-bar-flex mt15">
 					<div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsShareTagsView') }}</div>
 					<div class="layout-breadcrumb-seting-bar-flex-value">
-						<el-switch v-model="getThemeConfig.isShareTagsView" size="small" @change="onShareTagsViewChange"></el-switch>
+						<el-switch
+							v-model="getThemeConfig.isShareTagsView"
+							size="small"
+							:before-change="beforeShareTagsViewChange"
+							@change="setLocalThemeConfig"
+						></el-switch>
 					</div>
 				</div>
 				<div class="layout-breadcrumb-seting-bar-flex mt15">
@@ -434,6 +439,7 @@
 import { ElMessage } from 'element-plus';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
+import { useWorkspaceTabs } from '/@/stores/keepAliveNames';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { useSiteConfig } from '/@/stores/siteConfig';
 import { useChangeColor } from '/@/utils/theme';
@@ -539,16 +545,9 @@ const onIsBreadcrumbChange = () => {
 	}
 	setLocalThemeConfig();
 };
-// TagsView 拖拽
-const onSortableTagsViewChange = () => {
-	mittBus.emit('openOrCloseSortable');
-	setLocalThemeConfig();
-};
-// TagsView 共用
-const onShareTagsViewChange = () => {
-	mittBus.emit('openShareTagsView');
-	setLocalThemeConfig();
-};
+// 共用页签会合并同一菜单下的不同参数，取消丢弃草稿时保留原设置。
+const tabs = useWorkspaceTabs();
+const beforeShareTagsViewChange = () => getThemeConfig.value.isShareTagsView || tabs.closeAll();
 // 灰色模式/色弱模式
 const onAddFilterChange = (attr: string) => {
 	if (attr === 'grayscale') {

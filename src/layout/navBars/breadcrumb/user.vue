@@ -82,7 +82,7 @@ import { ElMessageBox } from 'element-plus';
 import { useI18n } from 'vue-i18n';
 import { useUserInfo } from '/@/stores/userInfo';
 import { useThemeConfig } from '/@/stores/themeConfig';
-import mittBus from '/@/utils/mitt';
+import { useWorkspaceTabs } from '/@/stores/keepAliveNames';
 import { Session } from '/@/utils/storage';
 	import { formatAxisI18n } from '/@/utils/formatTime';
 	import { useMsg } from '/@/stores/msg';
@@ -99,6 +99,7 @@ const NameAvatar = defineAsyncComponent(() => import('/@/components/NameAvatar/i
 
 const { t } = useI18n();
 const router = useRouter();
+const tabs = useWorkspaceTabs();
 const stores = useUserInfo();
 const { userInfos } = storeToRefs(stores);
 const { themeConfig } = storeToRefs(useThemeConfig());
@@ -153,10 +154,10 @@ const onHandleCommandClick = (path: string) => {
 			},
 		})
 			.then(async () => {
-				// 关闭全部的标签页
-				mittBus.emit('onCurrentContextmenuClick', Object.assign({}, { contextMenuClickId: 3, ...router }));
+				if (!(await tabs.confirmDiscard())) return;
 				// 调用后台接口
 				await logout();
+				tabs.drafts.clear();
 				// 清除缓存/token等
 				Session.clear();
 				// 使用 reload 时，不需要调用 resetRoute() 重置路由
@@ -177,8 +178,10 @@ const onSearchClick = () => {
 
 const onDeptChange = async (deptId: string) => {
 	try {
+		if (!(await tabs.confirmDiscard())) return;
 		// 调用切换接口
 		await switchPersonalDept(deptId);
+		tabs.drafts.clear();
 		// 更新 store
 		stores.updateDeptInfo(deptId);
 		// 刷新页面
