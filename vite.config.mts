@@ -1,6 +1,6 @@
 import vue from '@vitejs/plugin-vue';
-import path, { resolve } from 'path';
-import { defineConfig, loadEnv, type ConfigEnv } from 'vite';
+import { resolve } from 'path';
+import { defineConfig, loadEnv, normalizePath, type ConfigEnv } from 'vite';
 import vueSetupExtend from 'vite-plugin-vue-setup-extend';
 import AutoImport from 'unplugin-auto-import/vite';
 import viteCompression from 'vite-plugin-compression2';
@@ -11,7 +11,8 @@ import dns from 'node:dns';
 dns.setDefaultResultOrder('verbatim');
 
 const pathResolve = (dir: string) => {
-	return resolve(__dirname, '.', dir);
+	// 自动导入会把路径写进源码，先统一 Windows 的路径分隔符。
+	return normalizePath(resolve(__dirname, dir));
 };
 
 const alias: Record<string, string> = {
@@ -34,10 +35,11 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 					'vue-router',
 					'pinia',
 					{
-						'/@/utils/globalProperties': ['baseURL'],
+						[pathResolve('./src/utils/globalProperties')]: ['baseURL'],
 					},
 				],
-				dts: './auto-imports.d.ts', // 自动导入类型定义文件路径
+				dts: './auto-imports.d.ts',
+				dtsMode: 'overwrite',
 			}),
 			viteCompression({
 				deleteOriginalAssets: false, // 压缩后是否删除原始文件
