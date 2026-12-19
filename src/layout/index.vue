@@ -3,6 +3,7 @@
 </template>
 
 <script setup lang="ts" name="layout">
+import { useLayoutTabs } from '/@/stores/keepAliveNames';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { Local } from '/@/utils/storage';
 import mittBus from '/@/utils/mitt';
@@ -16,6 +17,7 @@ const layouts: Record<string, ReturnType<typeof defineAsyncComponent>> = {
 };
 
 const { themeConfig } = storeToRefs(useThemeConfig());
+useLayoutTabs();
 
 const onLayoutResize = () => {
 	if (!Local.get('oldLayout')) Local.set('oldLayout', themeConfig.value.layout);

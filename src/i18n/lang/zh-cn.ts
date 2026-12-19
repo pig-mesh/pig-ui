@@ -133,6 +133,10 @@ export default {
 			selectDept: '选择部门',
 		},
 	tagsView: {
+		discardDrafts: '页签中有未保存的内容，确定放弃吗？',
+		unsaved: '还有未保存的修改',
+		discard: '放弃修改',
+		keepEditing: '继续编辑',
 		refresh: '刷新',
 		close: '关闭',
 		closeOther: '关闭其它',

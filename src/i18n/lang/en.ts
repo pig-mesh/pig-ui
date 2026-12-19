@@ -140,6 +140,10 @@ export default {
 			selectDept: 'Select Department',
 		},
 	tagsView: {
+		discardDrafts: 'Discard unsaved changes in these tabs?',
+		unsaved: 'Unsaved changes',
+		discard: 'Discard',
+		keepEditing: 'Keep editing',
 		refresh: 'Refresh',
 		close: 'Close',
 		closeOther: 'Close Other',
