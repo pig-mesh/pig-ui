@@ -58,7 +58,6 @@
 				v-model="forgetFormData.newpassword1"
 				autocomplete="off"
 				class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
-				:maxLength="12"
 				:minLength="10"
 			>
 				<template #prefix>
@@ -76,7 +75,6 @@
 				v-model="forgetFormData.newpassword2"
 				autocomplete="off"
 				class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
-				:maxLength="12"
 				:minLength="10"
 			>
 				<template #prefix>

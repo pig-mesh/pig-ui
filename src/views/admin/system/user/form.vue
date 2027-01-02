@@ -10,7 +10,7 @@
 					</el-col>
 					<el-col :span="12" class="mb20">
 						<el-form-item :label="$t('sysuser.password')" prop="password">
-							<el-input clearable :placeholder="$t('sysuser.inputPasswordTip')" type="password" show-password :maxlength="12" v-model="dataForm.password"></el-input>
+							<el-input clearable :placeholder="$t('sysuser.inputPasswordTip')" type="password" show-password v-model="dataForm.password"></el-input>
 						</el-form-item>
 					</el-col>
 					<el-col :span="12" class="mb20">
