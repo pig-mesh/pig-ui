@@ -13,6 +13,7 @@
 
 <script setup lang="ts" name="StrengthMeter">
 import { verifyPasswordStrength } from '/@/utils/toolsValidate';
+import { PASSWORD_RULE_MAX_LENGTH } from '/@/utils/passwordRule';
 const props = defineProps({
 	value: {
 		type: String,
@@ -35,7 +36,7 @@ const getPasswordStrength = computed(() => {
 	const { disabled } = props;
 	if (disabled) return -1;
 	const innerValue = unref(innerValueRef);
-	const score = innerValue ? verifyPasswordStrength(innerValue) : -1;
+	const score = innerValue && innerValue.length <= PASSWORD_RULE_MAX_LENGTH ? verifyPasswordStrength(innerValue) : -1;
 	emit('score', score);
 	return score;
 });

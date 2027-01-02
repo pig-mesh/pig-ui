@@ -128,7 +128,7 @@
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.newPasswordLabel')" prop="newpassword1">
-								<strength-meter v-model="passwordFormData.newpassword1" :minlength="10" :maxlength="12"
+								<strength-meter v-model="passwordFormData.newpassword1" :minlength="10"
 									:placeholder="$t('personal.newPasswordPlaceholder')"
 								></strength-meter>
 								<!--									<el-input v-model="passwordFormData.newpassword1" clearable type="password"></el-input>-->
@@ -136,7 +136,7 @@
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.confirmPasswordLabel')" prop="newpassword2">
-								<strength-meter v-model="passwordFormData.newpassword2" :minlength="10" :maxlength="12"
+								<strength-meter v-model="passwordFormData.newpassword2" :minlength="10"
 									:placeholder="$t('personal.confirmPasswordPlaceholder')"></strength-meter>
 							</el-form-item>
 						</el-col>

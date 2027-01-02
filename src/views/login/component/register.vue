@@ -23,7 +23,7 @@
 		<el-form-item class="mb-6 login-animation2" prop="password">
 			<strength-meter :placeholder="$t('password.accountPlaceholder2')" v-model="state.ruleForm.password"
 				autocomplete="off" class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
-				:maxLength="12" :minLength="10">
+				:minLength="10">
 				<template #prefix>
 					<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
 						<ele-Unlock />

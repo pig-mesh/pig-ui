@@ -49,7 +49,6 @@
           v-model="passwordFormData.newpassword1"
           autocomplete="off"
           class="rounded-md h-11"
-          :maxLength="12"
           :minLength="10"
       >
         <template #prefix>
@@ -66,7 +65,6 @@
           v-model="passwordFormData.newpassword2"
           autocomplete="off"
           class="rounded-md h-11"
-          :maxLength="12"
           :minLength="10"
       >
         <template #prefix>

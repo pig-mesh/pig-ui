@@ -3,7 +3,7 @@ import { PasswordRule } from '/@/stores/siteConfig';
 /** 密码长度下限（位） */
 const PASSWORD_RULE_MIN_LENGTH = 10;
 /** 密码长度上限（位） */
-const PASSWORD_RULE_MAX_LENGTH = 12;
+export const PASSWORD_RULE_MAX_LENGTH = 12;
 
 /**
  * 允许使用的符号集合
